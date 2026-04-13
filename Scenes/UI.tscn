@@ -1,0 +1,236 @@
+[gd_scene format=3 uid="uid://c3hhtc3xdhxyg"]
+
+[ext_resource type="Script" uid="uid://dkrlqygo52p6" path="res://Scripts/ui.gd" id="1_nxvpl"]
+[ext_resource type="Texture2D" uid="uid://ba4npjnfv5r5u" path="res://Assets/pvMax.png" id="2_qwshj"]
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="2_wunin"]
+[ext_resource type="Texture2D" uid="uid://sj5ho5a5byaq" path="res://Assets/regen.png" id="3_48q88"]
+[ext_resource type="Script" uid="uid://dxna1u36s7iaj" path="res://Scripts/transition.gd" id="3_dewlx"]
+[ext_resource type="Texture2D" uid="uid://cv80evct6bexk" path="res://Assets/degats.png" id="4_xjg7p"]
+[ext_resource type="Texture2D" uid="uid://1g4mlajjyh0e" path="res://Assets/charge.png" id="5_mg6lk"]
+[ext_resource type="Texture2D" uid="uid://70tsplei5r4k" path="res://Assets/fondu.png" id="6_mg6lk"]
+[ext_resource type="AudioStream" uid="uid://crfynvi77m4a4" path="res://SFX/Boom1.wav" id="8_mg6lk"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wunin"]
+bg_color = Color(0.6662431, 0.6112023, 9.62615e-07, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_wunin"]
+font_size = 32
+
+[sub_resource type="LabelSettings" id="LabelSettings_w371h"]
+font_size = 25
+
+[node name="Ui" type="CanvasLayer" unique_id=594327294]
+script = ExtResource("1_nxvpl")
+
+[node name="alcool" type="Node2D" parent="." unique_id=79494749]
+position = Vector2(1170, 14)
+
+[node name="ProgressBar" type="ProgressBar" parent="alcool" unique_id=685166515]
+offset_left = 4.0
+offset_top = 38.0
+offset_right = 377.40747
+offset_bottom = 109.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 32
+theme_override_styles/fill = SubResource("StyleBoxFlat_wunin")
+value = 79.25
+allow_greater = true
+
+[node name="Label2" type="Label" parent="alcool" unique_id=789766577]
+offset_top = -3.0
+offset_right = 159.3479
+offset_bottom = 36.0
+theme = ExtResource("2_wunin")
+text = "Alcoolémie"
+label_settings = SubResource("LabelSettings_wunin")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="." unique_id=528180410]
+offset_left = 199.0
+offset_top = 26.0
+offset_right = 524.0
+offset_bottom = 85.0
+
+[node name="Label" type="Label" parent="Panel" unique_id=1426962001]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 12.0
+offset_right = 215.0
+offset_bottom = 47.0
+theme = ExtResource("2_wunin")
+text = "Nombre de bars :"
+label_settings = SubResource("LabelSettings_w371h")
+
+[node name="value" type="Label" parent="Panel" unique_id=1074297595]
+layout_mode = 0
+offset_left = 219.0
+offset_top = 12.0
+offset_right = 309.0
+offset_bottom = 47.0
+theme = ExtResource("2_wunin")
+text = "1"
+label_settings = SubResource("LabelSettings_w371h")
+horizontal_alignment = 1
+
+[node name="stats" type="Button" parent="." unique_id=1759464461]
+offset_left = 1126.0
+offset_top = 142.0
+offset_right = 1536.0
+offset_bottom = 196.0
+theme = ExtResource("2_wunin")
+text = "Statistiques"
+
+[node name="StatsPanel" type="Node2D" parent="stats" unique_id=1910673134]
+position = Vector2(2, 35)
+scale = Vector2(1.655, 1.655)
+
+[node name="Panel" type="Panel" parent="stats/StatsPanel" unique_id=1484317875]
+offset_left = 0.6042296
+offset_top = 9.667674
+offset_right = 260.423
+offset_bottom = 175.22658
+
+[node name="PVMax" type="Node2D" parent="stats/StatsPanel" unique_id=1436692293]
+position = Vector2(-7, 28)
+
+[node name="icon" type="TextureRect" parent="stats/StatsPanel/PVMax" unique_id=47194151]
+offset_left = 21.0
+offset_top = -12.0
+offset_right = 45.0
+offset_bottom = 12.0
+texture = ExtResource("2_qwshj")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="stats/StatsPanel/PVMax" unique_id=279831434]
+offset_left = 50.0
+offset_top = -12.0
+offset_right = 215.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "PV Max"
+
+[node name="value" type="Label" parent="stats/StatsPanel/PVMax" unique_id=127752784]
+offset_left = 219.0
+offset_top = -12.0
+offset_right = 261.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "10"
+
+[node name="Regen" type="Node2D" parent="stats/StatsPanel" unique_id=1993251755]
+position = Vector2(-7, 63)
+
+[node name="icon" type="TextureRect" parent="stats/StatsPanel/Regen" unique_id=2096202005]
+offset_left = 21.0
+offset_top = -12.0
+offset_right = 45.0
+offset_bottom = 12.0
+texture = ExtResource("3_48q88")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="stats/StatsPanel/Regen" unique_id=900544711]
+offset_left = 50.0
+offset_top = -12.0
+offset_right = 215.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "Délai regen (s)"
+
+[node name="value" type="Label" parent="stats/StatsPanel/Regen" unique_id=1970593873]
+offset_left = 219.0
+offset_top = -12.0
+offset_right = 261.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "10"
+
+[node name="Degats" type="Node2D" parent="stats/StatsPanel" unique_id=1069964994]
+position = Vector2(-8, 99)
+
+[node name="icon" type="TextureRect" parent="stats/StatsPanel/Degats" unique_id=1181708576]
+offset_left = 21.0
+offset_top = -12.0
+offset_right = 45.0
+offset_bottom = 12.0
+texture = ExtResource("4_xjg7p")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="stats/StatsPanel/Degats" unique_id=524376975]
+offset_left = 50.0
+offset_top = -12.0
+offset_right = 215.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "Dégats"
+
+[node name="value" type="Label" parent="stats/StatsPanel/Degats" unique_id=961739963]
+offset_left = 219.0
+offset_top = -12.0
+offset_right = 261.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "10"
+
+[node name="VitesseAttack" type="Node2D" parent="stats/StatsPanel" unique_id=314803552]
+position = Vector2(-7, 134)
+
+[node name="icon" type="TextureRect" parent="stats/StatsPanel/VitesseAttack" unique_id=636202642]
+offset_left = 21.0
+offset_top = -12.0
+offset_right = 45.0
+offset_bottom = 12.0
+texture = ExtResource("5_mg6lk")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="stats/StatsPanel/VitesseAttack" unique_id=624159220]
+offset_left = 50.0
+offset_top = -12.0
+offset_right = 215.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "Charge (s)"
+
+[node name="value" type="Label" parent="stats/StatsPanel/VitesseAttack" unique_id=779203576]
+offset_left = 219.0
+offset_top = -12.0
+offset_right = 261.0
+offset_bottom = 11.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 19
+text = "10"
+
+[node name="PauseButton" type="Button" parent="." unique_id=610228893]
+offset_left = 17.0
+offset_top = 16.0
+offset_right = 170.0
+offset_bottom = 93.0
+theme = ExtResource("2_wunin")
+theme_override_font_sizes/font_size = 50
+text = "Pause"
+
+[node name="TransitionBackground" type="Sprite2D" parent="." unique_id=124148645]
+visible = false
+position = Vector2(856.5001, 426.18658)
+scale = Vector2(535.25, 365.6083)
+texture = ExtResource("6_mg6lk")
+script = ExtResource("3_dewlx")
+transition_duration = 1.0
+mid_duration = 0.5
+transition_sfx = ExtResource("8_mg6lk")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="TransitionBackground" unique_id=248338040]
+
+[connection signal="pressed" from="stats" to="." method="_on_stats_pressed"]
+[connection signal="pressed" from="stats" to="TransitionBackground" method="_on_stats_pressed"]

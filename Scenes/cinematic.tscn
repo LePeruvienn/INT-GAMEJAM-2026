@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c4mtw0sgsfkbt"]
+
+[ext_resource type="Script" uid="uid://ctubf2cwo31re" path="res://Scenes/cinematic.gd" id="1_01hf1"]
+[ext_resource type="Texture2D" uid="uid://davm0qe0011kv" path="res://Assets/point_light.webp" id="2_01hf1"]
+[ext_resource type="Texture2D" uid="uid://70tsplei5r4k" path="res://Assets/fondu.png" id="2_6hyfp"]
+[ext_resource type="Script" uid="uid://bcq1k6yjfnmnn" path="res://Scripts/dialogues.gd" id="3_01hf1"]
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="4_rfgi2"]
+
+[node name="Cinematic" type="Panel" unique_id=1718343580]
+script = ExtResource("1_01hf1")
+duration = 7.0
+max_index = 1
+dials = PackedStringArray("Marco n’avait jamais pensé aux saisons. Un soir, dans un bar, un inconnu lui parla de l’équinoxe ce moment où jour et nuit s’équilibrent parfaitement. ", "Depuis, ça l’obsède. Mais au lieu de lever les yeux vers le ciel, Marco cherche cet équilibre à sa façon : en enchaînant les bars, nuit après nuit, convaincu qu’au milieu du chaos, il finira par le ressentir.")
+imgs = PackedStringArray("res://Assets/Fond/img_intro1.png", "res://Assets/Fond/img_intro2.png")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=649169000]
+layout_mode = 0
+offset_right = 1601.0
+offset_bottom = 909.0
+texture = ExtResource("2_01hf1")
+expand_mode = 1
+
+[node name="Dialogue" type="TextureRect" parent="." unique_id=509223193]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 606.0
+offset_right = 1154.0
+offset_bottom = 832.0
+texture = ExtResource("2_6hyfp")
+expand_mode = 1
+script = ExtResource("3_01hf1")
+
+[node name="Label" type="RichTextLabel" parent="Dialogue" unique_id=967400279]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 39.0
+offset_right = 1043.0
+offset_bottom = 197.0
+theme = ExtResource("4_rfgi2")
+theme_override_colors/default_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/normal_font_size = 32
+theme_override_font_sizes/bold_font_size = 32
+theme_override_font_sizes/bold_italics_font_size = 32
+theme_override_font_sizes/italics_font_size = 32
+theme_override_font_sizes/mono_font_size = 32
+bbcode_enabled = true
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1261087603]
+layout_mode = 0
+offset_left = 1265.0
+offset_top = 670.0
+offset_right = 1522.0
+offset_bottom = 755.0
+theme = ExtResource("4_rfgi2")
+theme_override_font_sizes/font_size = 48
+text = "Passer"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

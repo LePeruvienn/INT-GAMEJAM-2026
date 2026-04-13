@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://q3kjh2aqfioy"]
+
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="1_o80xk"]
+
+[node name="Pause" type="Panel" unique_id=125040677]
+
+[node name="Label" type="Label" parent="." unique_id=1999423085]
+layout_mode = 0
+offset_left = 48.0
+offset_top = -32.0
+offset_right = 193.0
+offset_bottom = 37.0
+theme = ExtResource("1_o80xk")
+theme_override_font_sizes/font_size = 50
+text = "Pause"
+
+[node name="Button" type="Button" parent="." unique_id=909338345]
+layout_mode = 0
+offset_top = 40.0
+offset_right = 86.0
+offset_bottom = 71.0
+theme = ExtResource("1_o80xk")
+theme_override_font_sizes/font_size = 50
+text = "Continuer"
+
+[node name="Menu" type="Button" parent="." unique_id=1791531813]
+layout_mode = 0
+offset_left = -48.0
+offset_top = 128.0
+offset_right = 322.0
+offset_bottom = 205.0
+theme = ExtResource("1_o80xk")
+theme_override_font_sizes/font_size = 50
+text = "Menu principal"

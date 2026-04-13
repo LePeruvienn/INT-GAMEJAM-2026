@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://duhv20b0jukf6"]
+
+[ext_resource type="Script" uid="uid://c5wg61sxn6mrq" path="res://Scripts/ennemi.gd" id="1_6t23y"]
+[ext_resource type="Texture2D" uid="uid://du4spwam242du" path="res://icon.svg" id="1_66biq"]
+[ext_resource type="PackedScene" uid="uid://burt5htj2ln57" path="res://Scenes/Attacker.tscn" id="2_jnyav"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jnyav"]
+radius = 47.99
+
+[node name="Ennemi" type="CharacterBody2D" unique_id=2032239432 groups=["méchant"]]
+motion_mode = 1
+floor_constant_speed = true
+script = ExtResource("1_6t23y")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=41339448]
+modulate = Color(0.32156864, 0.35686275, 1, 1)
+position = Vector2(1.0000004, 1.0000023)
+scale = Vector2(0.515625, 0.515625)
+texture = ExtResource("1_66biq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=73169069]
+shape = SubResource("CircleShape2D_jnyav")
+
+[node name="Attacker" parent="." unique_id=1088521940 groups=["méchant"] instance=ExtResource("2_jnyav")]
+radius = 126
+ennemy_group = "joueur"
+damage = 3.17
+
+[node name="HealthBar" type="ProgressBar" parent="." unique_id=1955016511]
+offset_left = -29.0
+offset_top = 27.0
+offset_right = 30.0
+offset_bottom = 54.0
+show_percentage = false
+
+[node name="HitSound" type="AudioStreamPlayer2D" parent="." unique_id=9784356]
+
+[node name="RangeTimer" type="Timer" parent="." unique_id=1536622426]
+one_shot = true
+
+[connection signal="area_exited" from="Attacker" to="Attacker" method="_on_otherArea_exited"]
+[connection signal="timeout" from="RangeTimer" to="." method="_on_range_timer_timeout"]

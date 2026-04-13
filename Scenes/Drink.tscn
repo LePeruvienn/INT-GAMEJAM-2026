@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://gprjl454ucw3"]
+
+[ext_resource type="Texture2D" uid="uid://du4spwam242du" path="res://icon.svg" id="1_iqj4h"]
+[ext_resource type="Script" uid="uid://ii3y16pqg0w4" path="res://Scripts/drink.gd" id="2_cwsmp"]
+[ext_resource type="AudioStream" uid="uid://ctw57i3x7kia6" path="res://SFX/GlassSound.wav" id="3_cwsmp"]
+
+[node name="drink" type="TextureButton" unique_id=187541933]
+offset_left = -109.0
+offset_top = -113.0
+offset_right = 107.0
+offset_bottom = 103.0
+texture_normal = ExtResource("1_iqj4h")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("2_cwsmp")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=917033901]
+stream = ExtResource("3_cwsmp")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

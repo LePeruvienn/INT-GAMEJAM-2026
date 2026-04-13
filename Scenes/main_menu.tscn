@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://7rn873qg3lw4"]
+
+[ext_resource type="Script" path="res://Scripts/main_menu.gd" id="1_28flt"]
+[ext_resource type="Texture2D" uid="uid://dxiabgcyd87eo" path="res://Assets/drinks/barman.png" id="2_48xlc"]
+[ext_resource type="Texture2D" uid="uid://bmr7eu4e6pvxf" path="res://Assets/logo_le_vernal.png" id="3_1ehe0"]
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="3_ce3w2"]
+
+[node name="MainMenu" type="Panel" unique_id=1786174033]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 294.0
+offset_bottom = 78.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_28flt")
+
+[node name="Background" type="TextureRect" parent="." unique_id=2064132665]
+modulate = Color(1, 1, 1, 0.24705882)
+layout_mode = 0
+offset_right = 1605.3334
+offset_bottom = 903.0
+texture = ExtResource("2_48xlc")
+expand_mode = 1
+
+[node name="Jouer" type="Button" parent="." unique_id=2042987792]
+layout_mode = 0
+offset_left = 745.0
+offset_top = 548.0
+offset_right = 881.0
+offset_bottom = 625.0
+theme = ExtResource("3_ce3w2")
+theme_override_font_sizes/font_size = 50
+text = "Jouer"
+
+[node name="Quitter" type="Button" parent="." unique_id=608031453]
+layout_mode = 0
+offset_left = 718.0
+offset_top = 646.0
+offset_right = 901.0
+offset_bottom = 723.0
+theme = ExtResource("3_ce3w2")
+theme_override_font_sizes/font_size = 50
+text = "Quitter"
+
+[node name="LogoLeVernal" type="Sprite2D" parent="." unique_id=575521642]
+position = Vector2(866.99994, 431)
+scale = Vector2(0.5655394, 0.5655394)
+texture = ExtResource("3_1ehe0")
+
+[connection signal="pressed" from="Quitter" to="." method="_on_quitter_pressed"]

@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://cfdbmn4q1dqlj"]
+
+[ext_resource type="Script" uid="uid://8xksj8spbmp1" path="res://Scripts/game_manager.gd" id="1_n6fj3"]
+[ext_resource type="PackedScene" uid="uid://cayuhnt4aw6o4" path="res://Scenes/NiveauTest.tscn" id="2_7xwus"]
+[ext_resource type="PackedScene" uid="uid://c006ir64aoxd5" path="res://Scenes/Shop.tscn" id="3_un7ls"]
+[ext_resource type="Texture2D" uid="uid://du4spwam242du" path="res://icon.svg" id="4_s324k"]
+[ext_resource type="PackedScene" uid="uid://c3hhtc3xdhxyg" path="res://Scenes/UI.tscn" id="5_qkscn"]
+[ext_resource type="PackedScene" uid="uid://q3kjh2aqfioy" path="res://Scenes/pause.tscn" id="6_ewdrt"]
+[ext_resource type="PackedScene" uid="uid://cejy1oc1dhe7e" path="res://Scenes/death_screen.tscn" id="7_nywyx"]
+[ext_resource type="AudioStream" uid="uid://o3va61hs8io3" path="res://SFX/Drink.wav" id="8_p8rtt"]
+[ext_resource type="PackedScene" uid="uid://7rn873qg3lw4" path="res://Scenes/main_menu.tscn" id="9_oup8u"]
+[ext_resource type="PackedScene" uid="uid://c4mtw0sgsfkbt" path="res://Scenes/cinematic.tscn" id="10_7s4bu"]
+
+[node name="Manager" type="Node2D" unique_id=69442057]
+script = ExtResource("1_n6fj3")
+
+[node name="NiveauTest" parent="." unique_id=163305884 instance=ExtResource("2_7xwus")]
+
+[node name="Shop" parent="." unique_id=1277886431 instance=ExtResource("3_un7ls")]
+start_dialogues = PackedStringArray("Salut! Alors, tu commandes quoi ?", "Bonjour, cher client. Je vous sers quoi ?", "Encore ici ? Je te sers quoi ?", "Bonjour monsieur, besoin d\'un petit coup de boost ?", "Bonsoir. Je vous sers quoi ?", "Bonsoir monsieur. Vous venez fêter l\'équinoxe ?", "Le client est roi. Je vous sers quoi ?", "Je te sers quoi beau gosse ? Tu veut prendre un peu de force ?", "Bonsoooiir ! Alors, vous venez fêter l\'équinoxe ? Je vous sers quoi ?", "Oh, bonsoir, je ne vous avais pas vu, désolé. Vous venez prendre des forces ?", "Hey! Comment tu vas l\'ami ? Besoin d\'un petit coup de boost ?")
+cant_exit_dialogues = PackedStringArray("Tu ne consommes pas ? Ça pourrait te rendre plus fort!", "Tu prends pas un petit boost ? Sois sympa !", "Hé ! Tu sorts pas sans avoir repris des forces.", "Tu bouges pas d\'ici tant que t\'as pas consommé.")
+
+[node name="Icon" type="Sprite2D" parent="Shop" unique_id=695012494]
+position = Vector2(5636, 449)
+texture = ExtResource("4_s324k")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1528963038]
+position = Vector2(798, 455)
+
+[node name="Ui" parent="." unique_id=594327294 instance=ExtResource("5_qkscn")]
+visible = false
+
+[node name="Pause" parent="Ui" unique_id=125040677 instance=ExtResource("6_ewdrt")]
+offset_left = 755.0
+offset_top = 415.0
+offset_right = 755.0
+offset_bottom = 415.0
+
+[node name="DeathScreen" parent="Ui" unique_id=29530849 instance=ExtResource("7_nywyx")]
+offset_left = 576.0
+offset_top = 351.0
+offset_right = 1059.0
+offset_bottom = 622.0
+
+[node name="DrinkSound" type="AudioStreamPlayer" parent="." unique_id=1430631550]
+stream = ExtResource("8_p8rtt")
+
+[node name="MainMenu" parent="." unique_id=1786174033 instance=ExtResource("9_oup8u")]
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="Cinematic" parent="." unique_id=1718343580 instance=ExtResource("10_7s4bu")]

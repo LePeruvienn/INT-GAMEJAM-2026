@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://burt5htj2ln57"]
+
+[ext_resource type="Script" uid="uid://ver5ghumo21" path="res://Scripts/attacker.gd" id="1_w52a1"]
+[ext_resource type="Texture2D" uid="uid://d0uaxby1v6xhk" path="res://Assets/particle.png" id="2_gxpuu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mrran"]
+radius = 100.0
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_gxpuu"]
+lifetime_randomness = 0.08
+particle_flag_disable_z = true
+gravity = Vector3(0, 98, 0)
+
+[node name="Attacker" type="Area2D" unique_id=1088521940]
+script = ExtResource("1_w52a1")
+radius = 93
+attack_cooldown = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1042464302]
+shape = SubResource("CircleShape2D_mrran")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="." unique_id=561182559]
+modulate = Color(1, 0.20784314, 1, 1)
+scale = Vector2(1.01, 1.01)
+emitting = false
+texture = ExtResource("2_gxpuu")
+process_material = SubResource("ParticleProcessMaterial_gxpuu")
+
+[node name="AttackCooldown" type="Timer" parent="." unique_id=612354406]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="area_entered" from="." to="." method="_on_otherArea_entered"]
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]
+[connection signal="timeout" from="AttackCooldown" to="." method="_on_attack_cooldown_timeout"]

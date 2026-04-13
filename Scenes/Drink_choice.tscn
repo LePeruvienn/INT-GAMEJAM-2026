@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://41f3xhdmqfh"]
+
+[ext_resource type="Script" uid="uid://cwf3ynwq1bh2n" path="res://Scripts/shop.gd" id="1_2jqcm"]
+[ext_resource type="PackedScene" uid="uid://gprjl454ucw3" path="res://Scenes/Drink.tscn" id="2_6uvmv"]
+
+[node name="DrinkChoice" type="Node2D" unique_id=582950478]
+script = ExtResource("1_2jqcm")
+drink_scene = ExtResource("2_6uvmv")
+
+[node name="s_drink_1" type="Node2D" parent="." unique_id=399837476]
+position = Vector2(517, 667)
+
+[node name="s_drink_2" type="Node2D" parent="." unique_id=207072769]
+position = Vector2(314, 670)
+
+[node name="s_drink_3" type="Node2D" parent="." unique_id=2076506561]
+position = Vector2(97, 655)

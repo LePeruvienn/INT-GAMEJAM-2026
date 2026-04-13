@@ -1,0 +1,430 @@
+[gd_scene format=3 uid="uid://cayuhnt4aw6o4"]
+
+[ext_resource type="Script" uid="uid://buo7kl8oh1jsi" path="res://Scripts/niveau_test.gd" id="1_lnwuv"]
+[ext_resource type="PackedScene" uid="uid://xyjgql44h2ir" path="res://Scenes/Joueur.tscn" id="2_e10g8"]
+[ext_resource type="PackedScene" uid="uid://cpwr4k6hs63jg" path="res://Scenes/EnemySpawner.tscn" id="3_e10g8"]
+[ext_resource type="Texture2D" uid="uid://70tsplei5r4k" path="res://Assets/fondu.png" id="4_3gp48"]
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="4_vp7qb"]
+[ext_resource type="AudioStream" uid="uid://boc5c2hvp4hku" path="res://SFX/CombatLoop.mp3" id="5_53n6h"]
+[ext_resource type="Texture2D" uid="uid://dg2e66cav6c67" path="res://Assets/Fond/back.png" id="8_vp7qb"]
+[ext_resource type="Texture2D" uid="uid://cwfw8ko0uovv5" path="res://Assets/Fond/lampedeant.png" id="9_gx10w"]
+[ext_resource type="Texture2D" uid="uid://b73yb0011uylf" path="res://Assets/Fond/lampederriere.png" id="10_cgabo"]
+[ext_resource type="Texture2D" uid="uid://dbkbtt40qxy7n" path="res://Assets/Fond/road.png" id="11_ikvds"]
+[ext_resource type="Texture2D" uid="uid://davm0qe0011kv" path="res://Assets/point_light.webp" id="12_gx10w"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_43xm1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uc3th"]
+bg_color = Color(0.38614646, 0.6947341, 5.7756904e-07, 1)
+
+[sub_resource type="Theme" id="Theme_6iwjj"]
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_uc3th")
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_53n6h"]
+load_path = "res://.godot/imported/right_arrow.png-5c2da909bc0f4e08c5f9f5af952dbd69.ctex"
+
+[node name="NiveauTest" type="Node2D" unique_id=163305884]
+script = ExtResource("1_lnwuv")
+
+[node name="Joueur" parent="." unique_id=1196073781 instance=ExtResource("2_e10g8")]
+position = Vector2(558, 327)
+slide_on_ceiling = false
+floor_stop_on_slope = false
+floor_constant_speed = true
+platform_on_leave = 2
+
+[node name="EnemySpawner" parent="Joueur" unique_id=1323483228 instance=ExtResource("3_e10g8")]
+position = Vector2(1250, 82)
+
+[node name="Up" type="StaticBody2D" parent="." unique_id=661312511]
+position = Vector2(1213, 384)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Up" unique_id=721918183]
+visible = false
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_43xm1")
+
+[node name="Bottom" type="StaticBody2D" parent="." unique_id=1130178519]
+position = Vector2(613, 909)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bottom" unique_id=1124357548]
+visible = false
+shape = SubResource("WorldBoundaryShape2D_43xm1")
+
+[node name="Gauche" type="StaticBody2D" parent="." unique_id=1515887837]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Gauche" unique_id=1550820775]
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_43xm1")
+
+[node name="Droite" type="StaticBody2D" parent="." unique_id=633599189]
+position = Vector2(7515, 89)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Droite" unique_id=545571742]
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_43xm1")
+
+[node name="Tuto" type="Node2D" parent="." unique_id=814577868]
+z_index = 4
+position = Vector2(429.00006, 192.99997)
+scale = Vector2(1.0000001, 1.0000001)
+
+[node name="Tuto1" type="Label" parent="Tuto" unique_id=986486461]
+offset_left = 528.9999
+offset_top = -196.99994
+offset_right = 1233.9999
+offset_bottom = -59.99994
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 48
+text = "Aller à DROITE pour arrêter
+le spawn des ennemis."
+
+[node name="Sprite2D" type="Sprite2D" parent="Tuto/Tuto1" unique_id=1410799743]
+z_index = -1
+position = Vector2(352.99997, 74)
+scale = Vector2(193.62498, 50.499992)
+texture = ExtResource("4_3gp48")
+
+[node name="Tuto3" type="Label" parent="Tuto" unique_id=328581764]
+offset_left = 1417.9998
+offset_top = -192.99994
+offset_right = 1843.9998
+offset_bottom = -59.99994
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 47
+text = "ESPACE = attaquer
+(près d'un ennemi)"
+
+[node name="Sprite2D" type="Sprite2D" parent="Tuto/Tuto3" unique_id=1918812191]
+z_index = -1
+position = Vector2(199.84367, 73.999985)
+scale = Vector2(124.0781, 53.0585)
+texture = ExtResource("4_3gp48")
+
+[node name="TutoBarre" type="Node2D" parent="Tuto/Tuto3" unique_id=1664025324]
+position = Vector2(166.00003, 133.99997)
+scale = Vector2(1.55, 1.55)
+
+[node name="AttackBar" type="ProgressBar" parent="Tuto/Tuto3/TutoBarre" unique_id=1232972403]
+z_index = 11
+offset_left = 530.3225
+offset_top = -74.19353
+offset_right = 591.3225
+offset_bottom = -47.193523
+theme = SubResource("Theme_6iwjj")
+max_value = 0.5
+value = 0.5
+show_percentage = false
+
+[node name="TUTO BARRE" type="Label" parent="Tuto" unique_id=1366337764]
+z_index = 6
+offset_left = 2037.9998
+offset_top = -187.99994
+offset_right = 2714.2446
+offset_bottom = -54.99997
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 51
+text = "Pas de SPAM!
+Attendre la barre"
+
+[node name="Sprite2D" type="Sprite2D" parent="Tuto" unique_id=962188107]
+z_index = 4
+position = Vector2(2260.3435, -113.99994)
+scale = Vector2(135.3281, 53.0585)
+texture = ExtResource("4_3gp48")
+
+[node name="Tuto2" type="Label" parent="Tuto" unique_id=1461758067]
+z_index = 12
+offset_left = 3741.9995
+offset_top = -178.99994
+offset_right = 4371.9995
+offset_bottom = 31.000061
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 49
+text = "Continue jusqu'au
+bar !"
+
+[node name="Sprite2D2" type="Sprite2D" parent="Tuto/Tuto2" unique_id=2144319760]
+z_index = -2
+position = Vector2(241, 64.99997)
+scale = Vector2(135.3281, 53.0585)
+texture = ExtResource("4_3gp48")
+
+[node name="Tuto4" type="Label" parent="Tuto" unique_id=1809019942]
+z_index = 12
+offset_left = 3741.9995
+offset_top = -178.99994
+offset_right = 4371.9995
+offset_bottom = 31.000061
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 49
+text = "Continue jusqu'au
+bar !"
+
+[node name="Tuto5" type="Label" parent="Tuto" unique_id=1162414411]
+z_index = 12
+offset_left = 5665.999
+offset_top = -213.99995
+offset_right = 6295.999
+offset_bottom = -3.9999542
+theme = ExtResource("4_vp7qb")
+theme_override_font_sizes/font_size = 49
+text = "Tue tout le monde
+pour rentrer !"
+
+[node name="Sprite2D3" type="Sprite2D" parent="Tuto" unique_id=1041356765]
+z_index = -2
+position = Vector2(5917, -126.999954)
+scale = Vector2(135.3281, 53.0585)
+texture = ExtResource("4_3gp48")
+
+[node name="RightArrow1" type="Sprite2D" parent="Tuto" unique_id=818870352]
+z_index = -1
+position = Vector2(853.9999, 8.000023)
+scale = Vector2(0.28399995, 0.28399995)
+texture = SubResource("CompressedTexture2D_53n6h")
+
+[node name="RightArrow1" type="Sprite2D" parent="Tuto/RightArrow1" unique_id=62778825]
+z_index = 6
+position = Vector2(2735.9153, 45.774673)
+scale = Vector2(1.0911834, 1.0911834)
+texture = SubResource("CompressedTexture2D_53n6h")
+
+[node name="RightArrow1" type="Sprite2D" parent="Tuto/RightArrow1/RightArrow1" unique_id=452537731]
+z_index = 6
+position = Vector2(1997.4432, 25.8151)
+scale = Vector2(1.0911834, 1.0911834)
+texture = SubResource("CompressedTexture2D_53n6h")
+
+[node name="RightArrow2" type="Sprite2D" parent="Tuto/RightArrow1/RightArrow1" unique_id=1049537369]
+z_index = 6
+position = Vector2(7596.0938, -9.680666)
+scale = Vector2(1.0911834, 1.0911834)
+texture = SubResource("CompressedTexture2D_53n6h")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1632027089]
+stream = ExtResource("5_53n6h")
+volume_db = -2.0
+
+[node name="Decor" type="Node2D" parent="." unique_id=1043238899]
+position = Vector2(-33, 223.16)
+scale = Vector2(1.255, 1.255)
+metadata/_edit_lock_ = true
+
+[node name="Lampederriere" type="Sprite2D" parent="Decor" unique_id=1595069568]
+z_index = 10
+position = Vector2(3025.0002, 186)
+texture = ExtResource("10_cgabo")
+metadata/_edit_lock_ = true
+
+[node name="Back" type="Sprite2D" parent="Decor" unique_id=1988114319]
+position = Vector2(3025, 186)
+texture = ExtResource("8_vp7qb")
+metadata/_edit_lock_ = true
+
+[node name="Road" type="Sprite2D" parent="Decor" unique_id=710684533]
+position = Vector2(3025.0002, 186)
+texture = ExtResource("11_ikvds")
+metadata/_edit_lock_ = true
+
+[node name="Lampedeant" type="Sprite2D" parent="Decor" unique_id=1734437254]
+z_index = 3
+position = Vector2(3025, 186)
+texture = ExtResource("9_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="LampadairesDerriere" type="Node2D" parent="Decor" unique_id=577700219]
+metadata/_edit_lock_ = true
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="Decor/LampadairesDerriere" unique_id=1641731154]
+color = Color(0.096438326, 0.095864855, 0.047258727, 1)
+energy = 2.25
+blend_mode = 1
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=660278303]
+z_index = 10
+position = Vector2(684.6472, 405.8091)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D2" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=2705716]
+z_index = 10
+position = Vector2(1431.5353, 397.51035)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D3" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=909147514]
+z_index = 10
+position = Vector2(2245.643, 419.0871)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D4" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=172432257]
+z_index = 10
+position = Vector2(3450.6226, 423.23648)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D5" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=2134946556]
+z_index = 10
+position = Vector2(4303.734, 423.23648)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D6" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=1294213387]
+z_index = 10
+position = Vector2(5309.5435, 411.61823)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D7" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=250291857]
+z_index = 10
+position = Vector2(4802.4893, -10.788422)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D8" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=2107457589]
+z_index = 10
+position = Vector2(3184.2322, -19.917027)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D9" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=1829471715]
+z_index = 10
+position = Vector2(2256.4312, -37.344414)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D10" type="PointLight2D" parent="Decor/LampadairesDerriere" unique_id=1171645888]
+z_index = 10
+position = Vector2(595.02075, -20.746902)
+scale = Vector2(1.3764913, 1.8649831)
+color = Color(0.625247, 0.37839267, 5.7756904e-07, 1)
+energy = 2.95
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="LampadairesDevant" type="Node2D" parent="Decor" unique_id=862319138]
+metadata/_edit_lock_ = true
+
+[node name="fenetres" type="Node2D" parent="Decor" unique_id=1101658092]
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="Decor/fenetres" unique_id=1599851736]
+position = Vector2(458.92108, 67.219894)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D2" type="PointLight2D" parent="Decor/fenetres" unique_id=540361189]
+position = Vector2(1182.5725, 49.79251)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D3" type="PointLight2D" parent="Decor/fenetres" unique_id=219188439]
+position = Vector2(1680.4979, 48.13276)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D4" type="PointLight2D" parent="Decor/fenetres" unique_id=1773512776]
+position = Vector2(2068.0498, 40.66388)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D5" type="PointLight2D" parent="Decor/fenetres" unique_id=1511402928]
+position = Vector2(2704.5645, 33.195)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D6" type="PointLight2D" parent="Decor/fenetres" unique_id=81748007]
+position = Vector2(4689.6265, 35.68464)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D7" type="PointLight2D" parent="Decor/fenetres" unique_id=45235420]
+position = Vector2(5150.207, 39.004143)
+rotation = -1.5707964
+scale = Vector2(1.0347443, 1.1528758)
+color = Color(0.6204897, 0.44227394, 0, 1)
+energy = 2.7
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D8" type="PointLight2D" parent="Decor/fenetres" unique_id=51306396]
+position = Vector2(5591.701, 34.02488)
+rotation = -1.5707964
+scale = Vector2(1.7018362, 2.639935)
+color = Color(0.61960787, 0.17254902, 0, 1)
+energy = 4.26
+shadow_enabled = true
+texture = ExtResource("12_gx10w")
+metadata/_edit_lock_ = true

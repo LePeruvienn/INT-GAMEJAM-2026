@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://cu3k86chhhgbb"]
+
+[ext_resource type="FontFile" uid="uid://b5hi4q3macd4j" path="res://Assets/GobittaRegular.otf" id="1_rj42p"]
+
+[sub_resource type="FontVariation" id="FontVariation_6leav"]
+base_font = ExtResource("1_rj42p")
+
+[resource]
+default_font = SubResource("FontVariation_6leav")

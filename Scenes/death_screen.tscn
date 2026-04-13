@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cejy1oc1dhe7e"]
+
+[ext_resource type="Theme" uid="uid://cu3k86chhhgbb" path="res://Assets/Style.tres" id="1_8hps1"]
+
+[node name="DeathScreen" type="Panel" unique_id=29530849]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 833.0
+offset_bottom = 655.0
+
+[node name="Label" type="Label" parent="." unique_id=1153623548]
+layout_mode = 0
+offset_left = -1.0
+offset_right = 149.0
+offset_bottom = 23.0
+theme = ExtResource("1_8hps1")
+theme_override_font_sizes/font_size = 50
+text = "Vous êtes mort(e) !!"
+
+[node name="Button" type="Button" parent="." unique_id=1448243797]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 84.0
+offset_right = 403.0
+offset_bottom = 161.0
+theme = ExtResource("1_8hps1")
+theme_override_font_sizes/font_size = 50
+text = "Recommencer"
+
+[node name="Menu" type="Button" parent="." unique_id=431880666]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 184.0
+offset_right = 413.0
+offset_bottom = 261.0
+theme = ExtResource("1_8hps1")
+theme_override_font_sizes/font_size = 50
+text = "Menu principal"
